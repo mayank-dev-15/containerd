@@ -262,5 +262,5 @@ func ensureImageSubPath(mountPoint, subPath string) (string, error) {
 		return "", fmt.Errorf("only directory subpath is supported, subpath: %q, mountpoint: %q ", subPath, mountPoint)
 	}
 
-	return file.Name(), nil
+	return filepath.Join(mountPoint, subPath), nil
 }
